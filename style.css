@@ -161,3 +161,191 @@ select:focus {
     color: #a16207;
     margin-top: 12px;
 }
+
+/* ===========================
+   หน้ารายชื่อผู้สมัครวิ่ง
+=========================== */
+
+.participant-main {
+    display: block;
+    padding: 40px 20px;
+}
+
+.participant-container {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border: 2px solid #fef08a;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(234, 179, 8, 0.15);
+}
+
+.participant-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.participant-header h2 {
+    color: #854d0e;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.participant-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.search-form select,
+.search-form input {
+    width: auto;
+    min-width: 120px;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+}
+
+.search-form input {
+    width: 145px;
+}
+
+/* ปุ่มค้นหา */
+.btn-search {
+    padding: 9px 16px;
+    background-color: #f59e0b;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.btn-search:hover {
+    background-color: #d97706;
+}
+
+/* ปุ่มเพิ่มผู้สมัคร */
+.btn-add {
+    display: inline-block;
+    padding: 9px 15px;
+    background-color: #92400e;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 0.85rem;
+}
+
+.btn-add:hover {
+    background-color: #78350f;
+}
+
+/* ตารางข้อมูล */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.participant-table {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    color: #5c4033;
+}
+
+.participant-table thead {
+    background-color: #fefce8;
+}
+
+.participant-table th {
+    padding: 12px 10px;
+    color: #854d0e;
+    font-weight: 500;
+    border-bottom: 2px solid #fef08a;
+    white-space: nowrap;
+}
+
+.participant-table td {
+    padding: 12px 10px;
+    text-align: center;
+    border-bottom: 1px solid #f3eee2;
+    white-space: nowrap;
+}
+
+.participant-table tbody tr:hover {
+    background-color: #fffbeb;
+}
+
+/* ปุ่มแก้ไข */
+.btn-edit {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Kanit', sans-serif;
+}
+
+.btn-edit:hover {
+    background-color: #fde68a;
+}
+
+/* ปุ่มลบ */
+.btn-delete {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Kanit', sans-serif;
+}
+
+.btn-delete:hover {
+    background-color: #fecaca;
+}
+
+/* รองรับมือถือ */
+@media (max-width: 768px) {
+    .participant-main {
+        padding: 20px 10px;
+    }
+
+    .participant-container {
+        padding: 15px;
+    }
+
+    .participant-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .participant-tools {
+        width: 100%;
+    }
+
+    .search-form {
+        width: 100%;
+    }
+
+    .search-form select,
+    .search-form input {
+        flex: 1;
+        min-width: 0;
+    }
+}
