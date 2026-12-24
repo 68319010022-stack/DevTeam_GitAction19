@@ -446,4 +446,18 @@ select:focus {
     .modal-content {
         padding: 20px;
     }
+    /* หน้าต้อนรับ (index.html) */
+.welcome-card {
+    text-align: center;
+}
+
+.welcome-text {
+    margin-bottom: 24px;
+    color: #713f12;
+}
+
+.btn-link {
+    display: inline-block;
+    text-decoration: none;
+}
 }
