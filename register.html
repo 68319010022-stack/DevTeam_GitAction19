@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครงานวิ่ง</title>
+
+    <!-- เชื่อม CSS หลัก -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- CSS สำหรับตกแต่งหน้าสมัครโดยเฉพาะ -->
+    <style>
+        /* กล่องฟอร์ม */
+        .register-container {
+            max-width: 600px;
+            padding: 35px;
+            background: linear-gradient(180deg, #fffef5, #fefce8);
+        }
+
+        /* หัวข้อฟอร์ม */
+        .register-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .register-icon {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        .register-title h2 {
+            color: #8b571b;
+            margin-bottom: 8px;
+        }
+
+        .register-title p {
+            font-size: 0.9rem;
+            color: #a16207;
+        }
+
+        /* หัวข้อแบ่งส่วน */
+        .form-section-title {
+            font-size: 1.05rem;
+            color: #92400e;
+            padding: 12px 15px;
+            background-color: #fef3c7;
+            border-left: 5px solid #f59e0b;
+            border-radius: 8px;
+            margin: 25px 0 18px;
+        }
+
+        /* ช่องกรอกข้อมูล */
+        .register-container .form-group {
+            margin-bottom: 18px;
+        }
+
+        .register-container input,
+        .register-container select,
+        .register-container textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #fde047;
+            border-radius: 10px;
+            background-color: white;
+            font-family: 'Kanit', sans-serif;
+            font-size: 0.95rem;
+            color: #451a03;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .register-container input:focus,
+        .register-container select:focus,
+        .register-container textarea:focus {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+        }
+
+        .register-container textarea {
+            resize: vertical;
+        }
+
+        /* ช่องชื่อและคำนำหน้า */
+        .register-container .form-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .register-container .prefix-col {
+            width: 30%;
+        }
+
+        .register-container .name-col {
+            width: 70%;
+        }
+
+        /* Checkbox */
+        .form-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 22px 0;
+            padding: 15px;
+            background-color: #fef3c7;
+            border-radius: 10px;
+        }
+
+        .form-check input {
+            width: 17px;
+            height: 17px;
+            margin-top: 5px;
+            accent-color: #d97706;
+            flex-shrink: 0;
+        }
+
+        .form-check label {
+            margin: 0;
+            font-size: 0.85rem;
+            line-height: 1.7;
+        }
+
+        /* ปุ่มสมัคร */
+        .register-container .btn-submit {
+            border: none;
+            font-family: 'Kanit', sans-serif;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .register-container .btn-submit:hover {
+            background-color: #d97706;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(217, 119, 6, 0.25);
+        }
+
+        /* ข้อความท้ายฟอร์ม */
+        .register-container .form-note {
+            margin-top: 18px;
+            color: #a16207;
+        }
+
+        /* รองรับหน้าจอมือถือ */
+        @media (max-width: 600px) {
+            .register-container {
+                padding: 22px 17px;
+            }
+
+            .register-container .form-row {
+                gap: 8px;
+            }
+
+            .register-title h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ส่วนหัว -->
+    <header>
+        <h1>ระบบรับสมัครงานวิ่ง</h1>
+        <p>วิทยาลัยอาชีวศึกษาสิงห์บุรี</p>
+    </header>
+
+    <!-- เมนูนำทาง -->
+    <nav>
+        <a href="index.html">หน้าหลัก</a>
+        <a href="register.html">สมัครวิ่ง</a>
+        <a href="participants.html">รายชื่อผู้สมัคร</a>
+        <a href="summary.html">สรุปผล</a>
+        <a href="manage.html">จัดการสมาชิก</a>
+    </nav>
+
+    <!-- เนื้อหาหลัก -->
+    <main>
+
+        <section class="form-container register-container">
+
+            <div class="register-title">
+                <div class="register-icon">🏃</div>
+                <h2>แบบฟอร์มสมัครงานวิ่ง</h2>
+                <p>กรุณากรอกข้อมูลให้ครบถ้วนเพื่อสมัครเข้าร่วมกิจกรรม</p>
+            </div>
+
+            <form action="#" method="post">
+
+                <!-- ข้อมูลส่วนตัว -->
+                <h3 class="form-section-title">👤 ข้อมูลส่วนตัว</h3>
+
+                <div class="form-group">
+                    <label>ชื่อ - นามสกุล</label>
+
+                    <div class="form-row">
+                        <div class="prefix-col">
+                            <select name="prefix" required>
+                                <option value="">คำนำหน้า</option>
+                                <option value="นาย">นาย</option>
+                                <option value="นาง">นาง</option>
+                                <option value="นางสาว">นางสาว</option>
+                            </select>
+                        </div>
+
+                        <div class="name-col">
+                            <input type="text" name="fullname"
+                                placeholder="ชื่อ - นามสกุล" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>เลขบัตรประชาชน</label>
+                    <input type="text" name="idcard"
+                        maxlength="13" pattern="[0-9]{13}"
+                        placeholder="เลขบัตรประชาชน 13 หลัก" required>
+                </div>
+
+                <div class="form-group">
+                    <label>เพศ</label>
+                    <select name="gender" required>
+                        <option value="">-- กรุณาเลือกเพศ --</option>
+                        <option value="ชาย">ชาย</option>
+                        <option value="หญิง">หญิง</option>
+                        <option value="อื่นๆ">อื่นๆ</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>วันเดือนปีเกิด</label>
+                    <input type="date" name="birthday" required>
+                </div>
+
+                <div class="form-group">
+                    <label>เบอร์โทรศัพท์</label>
+                    <input type="tel" name="phone"
+                        maxlength="10" pattern="[0-9]{10}"
+                        placeholder="เช่น 0812345678" required>
+                </div>
+
+                <div class="form-group">
+                    <label>อีเมล</label>
+                    <input type="email" name="email"
+                        placeholder="example@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label>ที่อยู่</label>
+                    <textarea name="address" rows="3"
+                        placeholder="กรอกที่อยู่ปัจจุบัน"></textarea>
+                </div>
+
+                <!-- ข้อมูลการสมัคร -->
+                <h3 class="form-section-title">🏅 ข้อมูลการสมัครวิ่ง</h3>
+
+                <div class="form-group">
+                    <label>ประเภทระยะทางวิ่ง</label>
+                    <select name="distance" required>
+                        <option value="">-- เลือกระยะทาง --</option>
+                        <option value="Fun Run 3 KM">Fun Run 3 KM</option>
+                        <option value="Mini Marathon 5 KM">Mini Marathon 5 KM</option>
+                        <option value="Mini Marathon 10 KM">Mini Marathon 10 KM</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>ขนาดเสื้อ</label>
+                    <select name="shirt" required>
+                        <option value="">-- เลือกขนาดเสื้อ --</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="2XL">2XL</option>
+                        <option value="3XL">3XL</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>ประเภทอาหาร</label>
+                    <select name="food" required>
+                        <option value="">-- เลือกประเภทอาหาร --</option>
+                        <option value="ทั่วไป">อาหารทั่วไป</option>
+                        <option value="มังสวิรัติ">อาหารมังสวิรัติ</option>
+                        <option value="ฮาลาล">อาหารฮาลาล</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>วันที่สมัคร</label>
+                    <input type="date" name="register_date" required>
+                </div>
+
+                <!-- ยืนยันข้อมูล -->
+                <div class="form-check">
+                    <input type="checkbox" id="confirm" required>
+                    <label for="confirm">
+                        ข้าพเจ้าตรวจสอบข้อมูลและยืนยันว่าข้อมูลถูกต้อง
+                    </label>
+                </div>
+
+                <!-- ปุ่มสมัคร -->
+                <button type="submit" class="btn-submit">
+                    สมัครเข้าร่วมกิจกรรม
+                </button>
+
+                <p class="form-note">
+                    🏃 ขอบคุณที่ร่วมเป็นส่วนหนึ่งของกิจกรรมงานวิ่ง
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
