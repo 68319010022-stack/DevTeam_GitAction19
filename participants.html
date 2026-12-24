@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายชื่อผู้สมัครวิ่ง</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ส่วนหัวเว็บไซต์ -->
+    <header>
+        <h1>ระบบรับสมัครงานวิ่ง</h1>
+        <p>วิทยาลัยอาชีวศึกษาสิงห์บุรี</p>
+    </header>
+
+    <!-- เมนูนำทาง -->
+    <nav>
+        <a href="index.html#register">สมัครวิ่ง</a>
+        <a href="participants.html">รายชื่อผู้สมัคร</a>
+        <a href="index.html#summary">สรุปผล</a>
+        <a href="index.html#admin">จัดการระบบ</a>
+    </nav>
+
+    <!-- เนื้อหาหลัก -->
+    <main class="participant-main">
+
+        <section class="participant-container">
+
+            <div class="participant-header">
+                <h2>รายชื่อผู้สมัครวิ่ง</h2>
+
+                <div class="participant-tools">
+
+                    <form class="search-form">
+                        <select name="search_type">
+                            <option value="">-- กรุณาเลือก --</option>
+                            <option value="idcard">เลขบัตรประชาชน</option>
+                            <option value="fullname">ชื่อ-นามสกุล</option>
+                            <option value="phone">เบอร์โทรศัพท์</option>
+                        </select>
+
+                        <input type="text" placeholder="ค้นหา">
+
+                        <button type="submit" class="btn-search">
+                            Search
+                        </button>
+                    </form>
+
+                    <a href="index.html#register" class="btn-add">
+                        + เพิ่มผู้สมัครใหม่
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- ตารางรายชื่อผู้สมัคร -->
+            <div class="table-responsive">
+
+                <table class="participant-table">
+
+                    <thead>
+                        <tr>
+                            <th>ลำดับ</th>
+                            <th>เลขบัตรประชาชน</th>
+                            <th>คำนำหน้า</th>
+                            <th>ชื่อ-นามสกุล</th>
+                            <th>เบอร์โทร</th>
+                            <th>ขนาดเสื้อ</th>
+                            <th>ประเภทระยะทาง</th>
+                            <th>วันที่สมัคร</th>
+                            <th>แก้ไข</th>
+                            <th>ลบ</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>1234567890123</td>
+                            <td>นางสาว</td>
+                            <td>กนกวรรณ ใจดี</td>
+                            <td>0812345678</td>
+                            <td>M</td>
+                            <td>5 กิโลเมตร</td>
+                            <td>22/01/2026</td>
+                            <td><button class="btn-edit">แก้ไข</button></td>
+                            <td><button class="btn-delete">ลบ</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>1234567890124</td>
+                            <td>นาย</td>
+                            <td>ธนกร สุขใจ</td>
+                            <td>0891234567</td>
+                            <td>L</td>
+                            <td>10 กิโลเมตร</td>
+                            <td>22/01/2026</td>
+                            <td><button class="btn-edit">แก้ไข</button></td>
+                            <td><button class="btn-delete">ลบ</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td>1234567890125</td>
+                            <td>นาง</td>
+                            <td>สมใจ รักสุขภาพ</td>
+                            <td>0951234567</td>
+                            <td>XL</td>
+                            <td>5 กิโลเมตร</td>
+                            <td>23/01/2026</td>
+                            <td><button class="btn-edit">แก้ไข</button></td>
+                            <td><button class="btn-delete">ลบ</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>4</td>
+                            <td>1234567890126</td>
+                            <td>นาย</td>
+                            <td>ณัฐวุฒิ มีสุข</td>
+                            <td>0861234567</td>
+                            <td>2XL</td>
+                            <td>10 กิโลเมตร</td>
+                            <td>24/01/2026</td>
+                            <td><button class="btn-edit">แก้ไข</button></td>
+                            <td><button class="btn-delete">ลบ</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>5</td>
+                            <td>1234567890127</td>
+                            <td>นางสาว</td>
+                            <td>พิมพ์ชนก แสนดี</td>
+                            <td>0821234567</td>
+                            <td>S</td>
+                            <td>21 กิโลเมตร</td>
+                            <td>25/01/2026</td>
+                            <td><button class="btn-edit">แก้ไข</button></td>
+                            <td><button class="btn-delete">ลบ</button></td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
