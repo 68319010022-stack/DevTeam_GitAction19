@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -9,21 +8,19 @@
 </head>
 <body>
 
-    <!-- ส่วนหัวเว็บไซต์ -->
     <header>
         <h1>ระบบรับสมัครงานวิ่ง</h1>
         <p>วิทยาลัยอาชีวศึกษาสิงห์บุรี</p>
     </header>
 
-    <!-- เมนูนำทาง -->
     <nav>
+        <a href="index.html">หน้าหลัก</a>
         <a href="register.html">สมัครวิ่ง</a>
         <a href="participants.html">รายชื่อผู้สมัคร</a>
         <a href="summary.html">สรุปผล</a>
-        <a href="manage.html">จัดการระบบ</a>
+        
     </nav>
 
-    <!-- เนื้อหาหลัก -->
     <main class="participant-main">
 
         <section class="participant-container">
@@ -33,33 +30,35 @@
 
                 <div class="participant-tools">
 
-                    <form class="search-form">
-                        <select name="search_type">
-                            <option value="">-- กรุณาเลือก --</option>
+                    <div class="search-form">
+                        <select id="searchType">
+                            <option value="all">ค้นหาทั้งหมด</option>
                             <option value="idcard">เลขบัตรประชาชน</option>
                             <option value="fullname">ชื่อ-นามสกุล</option>
                             <option value="phone">เบอร์โทรศัพท์</option>
                         </select>
 
-                        <input type="text" placeholder="ค้นหา">
+                        <input type="text" id="searchInput"
+                            placeholder="กรอกคำค้นหา">
 
-                        <button type="submit" class="btn-search">
+                        <button type="button" class="btn-search"
+                            onclick="searchParticipants()">
                             Search
                         </button>
-                    </form>
+                    </div>
 
-                    <a href="index.html#register" class="btn-add">
+                    <button type="button" class="btn-add"
+                        onclick="openAddForm()">
                         + เพิ่มผู้สมัครใหม่
-                    </a>
+                    </button>
 
                 </div>
             </div>
 
-            <!-- ตารางรายชื่อผู้สมัคร -->
+            <!-- ตารางรายชื่อ -->
             <div class="table-responsive">
 
                 <table class="participant-table">
-
                     <thead>
                         <tr>
                             <th>ลำดับ</th>
@@ -75,80 +74,418 @@
                         </tr>
                     </thead>
 
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>1234567890123</td>
-                            <td>นางสาว</td>
-                            <td>กนกวรรณ ใจดี</td>
-                            <td>0812345678</td>
-                            <td>M</td>
-                            <td>5 กิโลเมตร</td>
-                            <td>22/01/2026</td>
-                            <td><button class="btn-edit">แก้ไข</button></td>
-                            <td><button class="btn-delete">ลบ</button></td>
-                        </tr>
-
-                        <tr>
-                            <td>2</td>
-                            <td>1234567890124</td>
-                            <td>นาย</td>
-                            <td>ธนกร สุขใจ</td>
-                            <td>0891234567</td>
-                            <td>L</td>
-                            <td>10 กิโลเมตร</td>
-                            <td>22/01/2026</td>
-                            <td><button class="btn-edit">แก้ไข</button></td>
-                            <td><button class="btn-delete">ลบ</button></td>
-                        </tr>
-
-                        <tr>
-                            <td>3</td>
-                            <td>1234567890125</td>
-                            <td>นาง</td>
-                            <td>สมใจ รักสุขภาพ</td>
-                            <td>0951234567</td>
-                            <td>XL</td>
-                            <td>5 กิโลเมตร</td>
-                            <td>23/01/2026</td>
-                            <td><button class="btn-edit">แก้ไข</button></td>
-                            <td><button class="btn-delete">ลบ</button></td>
-                        </tr>
-
-                        <tr>
-                            <td>4</td>
-                            <td>1234567890126</td>
-                            <td>นาย</td>
-                            <td>ณัฐวุฒิ มีสุข</td>
-                            <td>0861234567</td>
-                            <td>2XL</td>
-                            <td>10 กิโลเมตร</td>
-                            <td>24/01/2026</td>
-                            <td><button class="btn-edit">แก้ไข</button></td>
-                            <td><button class="btn-delete">ลบ</button></td>
-                        </tr>
-
-                        <tr>
-                            <td>5</td>
-                            <td>1234567890127</td>
-                            <td>นางสาว</td>
-                            <td>พิมพ์ชนก แสนดี</td>
-                            <td>0821234567</td>
-                            <td>S</td>
-                            <td>21 กิโลเมตร</td>
-                            <td>25/01/2026</td>
-                            <td><button class="btn-edit">แก้ไข</button></td>
-                            <td><button class="btn-delete">ลบ</button></td>
-                        </tr>
+                    <tbody id="participantList">
                     </tbody>
-
                 </table>
 
             </div>
 
-        </section>
+            <p id="noData" class="no-data" hidden>
+                ไม่พบข้อมูลผู้สมัคร
+            </p>
 
+        </section>
     </main>
+
+    <!-- หน้าต่างเพิ่มและแก้ไขข้อมูล -->
+    <div id="participantModal" class="participant-modal hidden">
+
+        <div class="modal-content">
+
+            <h2 id="modalTitle">เพิ่มผู้สมัครใหม่</h2>
+
+            <form id="participantForm">
+
+                <div class="form-group">
+                    <label for="idcard">เลขบัตรประชาชน</label>
+                    <input type="text" id="idcard"
+                        maxlength="13" required
+                        placeholder="กรอกเลขบัตรประชาชน 13 หลัก">
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group prefix-col">
+                        <label for="prefix">คำนำหน้า</label>
+                        <select id="prefix" required>
+                            <option value="">เลือก</option>
+                            <option value="นาย">นาย</option>
+                            <option value="นาง">นาง</option>
+                            <option value="นางสาว">นางสาว</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group name-col">
+                        <label for="fullname">ชื่อ-นามสกุล</label>
+                        <input type="text" id="fullname"
+                            placeholder="ชื่อ-นามสกุล" required>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">เบอร์โทรศัพท์</label>
+                    <input type="tel" id="phone"
+                        maxlength="10" required
+                        placeholder="กรอกเบอร์โทรศัพท์">
+                </div>
+
+                <div class="form-group">
+                    <label for="shirtSize">ขนาดเสื้อ</label>
+                    <select id="shirtSize" required>
+                        <option value="">เลือกขนาดเสื้อ</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="2XL">2XL</option>
+                        <option value="3XL">3XL</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">ประเภทระยะทาง</label>
+                    <select id="category" required>
+                        <option value="">เลือกประเภทการวิ่ง</option>
+                        <option value="5 กิโลเมตร">Fun Run 5 กม.</option>
+                        <option value="10 กิโลเมตร">Mini Marathon 10 กม.</option>
+                        <option value="21 กิโลเมตร">Half Marathon 21 กม.</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="regDate">วันที่สมัคร</label>
+                    <input type="date" id="regDate" required>
+                </div>
+
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-submit">
+                        บันทึกข้อมูล
+                    </button>
+
+                    <button type="button" class="btn-cancel"
+                        onclick="closeForm()">
+                        ยกเลิก
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ข้อมูลตัวอย่างเริ่มต้น
+        const sampleData = [
+            {
+                id: 1,
+                idcard: "1234567890123",
+                prefix: "นางสาว",
+                fullname: "กนกวรรณ ใจดี",
+                phone: "0812345678",
+                shirtSize: "M",
+                category: "5 กิโลเมตร",
+                regDate: "2026-01-22"
+            },
+            {
+                id: 2,
+                idcard: "1234567890124",
+                prefix: "นาย",
+                fullname: "ธนกร สุขใจ",
+                phone: "0891234567",
+                shirtSize: "L",
+                category: "10 กิโลเมตร",
+                regDate: "2026-01-22"
+            },
+            {
+                id: 3,
+                idcard: "1234567890125",
+                prefix: "นาง",
+                fullname: "สมใจ รักสุขภาพ",
+                phone: "0951234567",
+                shirtSize: "XL",
+                category: "5 กิโลเมตร",
+                regDate: "2026-01-23"
+            },
+            {
+                id: 4,
+                idcard: "1234567890126",
+                prefix: "นาย",
+                fullname: "ณัฐวุฒิ มีสุข",
+                phone: "0861234567",
+                shirtSize: "2XL",
+                category: "10 กิโลเมตร",
+                regDate: "2026-01-24"
+            },
+            {
+                id: 5,
+                idcard: "1234567890127",
+                prefix: "นางสาว",
+                fullname: "พิมพ์ชนก แสนดี",
+                phone: "0821234567",
+                shirtSize: "S",
+                category: "21 กิโลเมตร",
+                regDate: "2026-01-25"
+            }
+        ];
+
+        const storageKey = "singburi_participants";
+
+        // โหลดข้อมูลจาก localStorage
+        let participants = JSON.parse(
+            localStorage.getItem(storageKey)
+        );
+
+        if (!Array.isArray(participants)) {
+            participants = sampleData;
+            saveData();
+        }
+
+        let editId = null;
+
+        // บันทึกข้อมูลลง localStorage
+        function saveData() {
+            localStorage.setItem(
+                storageKey,
+                JSON.stringify(participants)
+            );
+        }
+
+        // ป้องกันข้อความ HTML แปลกปลอม
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, function(char) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[char];
+            });
+        }
+
+        // แสดงข้อมูลในตาราง
+        function displayParticipants(data = participants) {
+
+            const table = document.getElementById("participantList");
+            const noData = document.getElementById("noData");
+
+            table.innerHTML = "";
+
+            noData.hidden = data.length !== 0;
+
+            data.forEach((person, index) => {
+
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${escapeHTML(person.idcard)}</td>
+                    <td>${escapeHTML(person.prefix)}</td>
+                    <td>${escapeHTML(person.fullname)}</td>
+                    <td>${escapeHTML(person.phone)}</td>
+                    <td>${escapeHTML(person.shirtSize)}</td>
+                    <td>${escapeHTML(person.category)}</td>
+                    <td>${escapeHTML(person.regDate)}</td>
+
+                    <td>
+                        <button class="btn-edit"
+                            onclick="editParticipant(${person.id})">
+                            แก้ไข
+                        </button>
+                    </td>
+
+                    <td>
+                           <button class="btn-delete"
+                            onclick="deleteParticipant(${person.id})">
+                            ลบ
+                        </button>
+                    </td>
+                `;
+
+                table.appendChild(row);
+            });
+        }
+
+        // ค้นหาข้อมูล
+        function searchParticipants() {
+
+            const keyword = document.getElementById("searchInput")
+                .value.trim().toLowerCase();
+
+            const type = document.getElementById("searchType").value;
+
+            const filtered = participants.filter(person => {
+
+                if (type === "all") {
+                    return [
+                        person.idcard,
+                        person.fullname,
+                        person.phone,
+                        person.prefix,
+                        person.category
+                    ].some(value =>
+                        String(value).toLowerCase().includes(keyword)
+                    );
+                }
+
+                return String(person[type] || "")
+                    .toLowerCase()
+                    .includes(keyword);
+            });
+
+            displayParticipants(filtered);
+        }
+
+        // ค้นหาอัตโนมัติเมื่อพิมพ์
+        document.getElementById("searchInput")
+            .addEventListener("input", searchParticipants);
+
+        document.getElementById("searchType")
+            .addEventListener("change", searchParticipants);
+
+        // เปิดฟอร์มเพิ่มข้อมูล
+        function openAddForm() {
+
+            editId = null;
+
+            document.getElementById("participantForm").reset();
+            document.getElementById("modalTitle").textContent =
+                "เพิ่มผู้สมัครใหม่";
+
+            document.getElementById("participantModal")
+                .classList.remove("hidden");
+
+        }
+
+        // เปิดฟอร์มแก้ไขข้อมูล
+        function editParticipant(id) {
+
+            const person = participants.find(p => p.id === id);
+
+            if (!person) return;
+
+            editId = id;
+
+            document.getElementById("modalTitle").textContent =
+                "แก้ไขข้อมูลผู้สมัคร";
+
+            document.getElementById("idcard").value = person.idcard;
+            document.getElementById("prefix").value = person.prefix;
+            document.getElementById("fullname").value = person.fullname;
+            document.getElementById("phone").value = person.phone;
+            document.getElementById("shirtSize").value = person.shirtSize;
+            document.getElementById("category").value = person.category;
+            document.getElementById("regDate").value = person.regDate;
+
+            document.getElementById("participantModal")
+                .classList.remove("hidden");
+
+        }
+
+        // บันทึกข้อมูลเพิ่มหรือแก้ไข
+        document.getElementById("participantForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const person = {
+                    idcard: document.getElementById("idcard").value.trim(),
+                    prefix: document.getElementById("prefix").value,
+                    fullname: document.getElementById("fullname").value.trim(),
+                    phone: document.getElementById("phone").value.trim(),
+                    shirtSize: document.getElementById("shirtSize").value,
+                    category: document.getElementById("category").value,
+                    regDate: document.getElementById("regDate").value
+                };
+
+                if (!/^\d{13}$/.test(person.idcard)) {
+                    alert("กรุณากรอกเลขบัตรประชาชน 13 หลัก");
+                    return;
+                }
+
+                if (!/^\d{10}$/.test(person.phone)) {
+                    alert("กรุณากรอกเบอร์โทรศัพท์ 10 หลัก");
+                    return;
+                }
+
+                // ตรวจสอบเลขบัตรประชาชนซ้ำ
+                const duplicate = participants.some(p =>
+                    p.idcard === person.idcard && p.id !== editId
+                );
+
+                if (duplicate) {
+                    alert("เลขบัตรประชาชนนี้มีอยู่ในระบบแล้ว");
+                    return;
+                }
+
+                if (editId !== null) {
+
+                    // แก้ไขข้อมูลเดิม
+                    const index = participants.findIndex(
+                        p => p.id === editId
+                    );
+
+                    if (index !== -1) {
+                        participants[index] = {
+                            ...person,
+                            id: editId
+                        };
+                    }
+
+                    alert("แก้ไขข้อมูลเรียบร้อยแล้ว");
+
+                } else {
+
+                    // เพิ่มข้อมูลใหม่
+                    person.id = Date.now();
+                    participants.push(person);
+
+                    alert("เพิ่มข้อมูลผู้สมัครเรียบร้อยแล้ว");
+                }
+
+                saveData();
+                displayParticipants();
+                closeForm();
+
+                document.getElementById("searchInput").value = "";
+
+            });
+
+        // ลบข้อมูล
+        function deleteParticipant(id) {
+
+            const confirmDelete = confirm(
+                "คุณต้องการลบข้อมูลผู้สมัครรายนี้หรือไม่?"
+            );
+
+            if (confirmDelete) {
+
+                participants = participants.filter(
+                    person => person.id !== id
+                );
+
+                saveData();
+                displayParticipants();
+
+                alert("ลบข้อมูลเรียบร้อยแล้ว");
+            }
+        }
+
+        // ปิดฟอร์ม
+        function closeForm() {
+
+            document.getElementById("participantModal")
+                .classList.add("hidden");
+
+            document.getElementById("participantForm").reset();
+
+            editId = null;
+        }
+
+        // แสดงข้อมูลเมื่อเปิดหน้าเว็บ
+        displayParticipants();
+
+    </script>
 
 </body>
 </html>
