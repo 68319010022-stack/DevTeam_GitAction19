@@ -162,6 +162,23 @@ select:focus {
     margin-top: 12px;
 }
 
+/* หน้าต้อนรับ (index.html) */
+.welcome-card {
+    text-align: center;
+}
+
+.welcome-text {
+    margin-bottom: 24px;
+    color: #713f12;
+}
+
+.btn-link {
+    display: inline-block;
+    width: auto;
+    padding: 12px 32px;
+    text-decoration: none;
+}
+
 /* ===========================
    หน้ารายชื่อผู้สมัครวิ่ง
 =========================== */
@@ -446,18 +463,4 @@ select:focus {
     .modal-content {
         padding: 20px;
     }
-    /* หน้าต้อนรับ (index.html) */
-.welcome-card {
-    text-align: center;
-}
-
-.welcome-text {
-    margin-bottom: 24px;
-    color: #713f12;
-}
-
-.btn-link {
-    display: inline-block;
-    text-decoration: none;
-}
 }
