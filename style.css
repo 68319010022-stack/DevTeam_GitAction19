@@ -1,0 +1,163 @@
+/* นำเข้าฟอนต์ภาษาไทยสวยๆ จาก Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Kanit', sans-serif;
+}
+
+body {
+    background-color: #fffbeb;
+    color: #5c4033;
+    line-height: 1.6;
+}
+
+/* ส่วนหัว (Header) สีเหลืองพาสเทลไล่เฉด */
+header {
+    background: linear-gradient(135deg, #fde047 0%, #facc15 50%, #fbbf24 100%);
+    color: #451a03;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+header p {
+    font-size: 1rem;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+/* แถบเมนูนำทาง (Navbar) */
+nav {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    padding: 14px 20px;
+    border-bottom: 2px solid #fef08a;
+    box-shadow: 0 2px 8px rgba(202, 138, 4, 0.08);
+}
+
+nav a {
+    text-decoration: none;
+    color: #b45309;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover {
+    background-color: #fef9c3;
+    color: #78350f;
+}
+
+/* ส่วนเนื้อหาหลัก */
+main {
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* กล่องฟอร์มสมัครงานวิ่ง */
+.form-container {
+    background-color: #fefce8;
+    width: 100%;
+    max-width: 480px;
+    padding: 35px 30px;
+    border-radius: 18px;
+    border: 2px solid #fef08a;
+    box-shadow: 0 10px 25px rgba(234, 179, 8, 0.15);
+}
+
+.form-container h2 {
+    text-align: center;
+    color: #854d0e;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+/* จัดแถวคำนำหน้ากับชื่อ-นามสกุลให้อยู่บรรทัดเดียวกัน */
+.form-row {
+    display: flex;
+    gap: 12px;
+}
+
+.prefix-col {
+    width: 30%;
+}
+
+.name-col {
+    width: 70%;
+}
+
+label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #713f12;
+    margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #fde047;
+    border-radius: 10px;
+    background-color: #ffffff;
+    font-size: 0.95rem;
+    color: #451a03;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.3);
+}
+
+/* ปุ่มบันทึกข้อมูล */
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #f59e0b;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-submit:hover {
+    background-color: #d97706;
+    transform: translateY(-2px);
+}
+
+.form-note {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #a16207;
+    margin-top: 12px;
+}

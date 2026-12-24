@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบรับสมัครงานวิ่ง</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>ระบบรับสมัครงานวิ่ง</h1>
+        <p>วิทยาลัยอาชีวศึกษาสิงห์บุรี</p>
+    </header>
+
+    <nav>
+        <a href="#register">สมัครวิ่ง</a>
+        <a href="#applicants">รายชื่อผู้สมัคร</a>
+        <a href="#summary">สรุปผล</a>
+        <a href="#admin">จัดการระบบ</a>
+    </nav>
+
+    <main>
+        <section id="register" class="form-container">
+            <h2>ฟอร์มสมัครงานวิ่ง</h2>
+
+            <form action="#" method="post">
+                <div class="form-group">
+                    <label for="idcard">เลขบัตรประชาชน (13 หลัก)</label>
+                    <input type="text" id="idcard" name="idcard" placeholder="x-xxxx-xxxxx-xx-x" maxlength="17" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group prefix-col">
+                        <label for="prefix">คำนำหน้า</label>
+                        <select id="prefix" name="prefix" required>
+                            <option value="">เลือก</option>
+                            <option value="นาย">นาย</option>
+                            <option value="นาง">นาง</option>
+                            <option value="นางสาว">นางสาว</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group name-col">
+                        <label for="fullname">ชื่อ-นามสกุล</label>
+                        <input type="text" id="fullname" name="fullname" placeholder="กรุณาระบุชื่อ-นามสกุล" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">เบอร์โทรศัพท์</label>
+                    <input type="tel" id="phone" name="phone" placeholder="กรุณากรอกเบอร์โทรศัพท์" maxlength="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">ประเภทที่สมัคร</label>
+                    <select id="category" name="category" required>
+                        <option value="">--กรุณาเลือกประเภทการวิ่ง--</option>
+                        <option value="funrun">Fun Run 5 กม.</option>
+                        <option value="minimarathon">Mini Marathon 10 กม.</option>
+                        <option value="halfmarathon">Half Marathon 21 กม.</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="shirt-size">ขนาดเสื้อ</label>
+                    <select id="shirt-size" name="shirt-size" required>
+                        <option value="">--กรุณาเลือกขนาดเสื้อ--</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="2XL">2XL</option>
+                        <option value="3XL">3XL</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-date">วันที่สมัคร</label>
+                    <input type="date" id="reg-date" name="reg-date" required>
+                </div>
+
+                <button type="submit" class="btn-submit">บันทึกข้อมูลการสมัคร</button>
+                <p class="form-note">*กรุณาตรวจสอบข้อมูลให้ครบถ้วนก่อนบันทึก</p>
+            </form>
+        </section>
+    </main>
+
+</body>
+</html>
