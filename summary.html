@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สรุปจำนวนผู้สมัคร</title>
+
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            background-color: #f0f4f8;
+            text-align: center;
+            margin: 0;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #123456;
+            margin-bottom: 5px;
+        }
+
+        .date {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background-color: white;
+            width: 180px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .number {
+            font-size: 50px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .blue { color: #2196f3; }
+        .green { color: #009688; }
+        .orange { color: #ff9800; }
+        .red { color: #e53935; }
+
+        .line {
+            width: 45px;
+            height: 4px;
+            background-color: currentColor;
+            margin: 15px auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>ระบบสรุปสถิติการสมัครงานวิ่ง</h1>
+    <p class="date">อัปเดตข้อมูลล่าสุด: 19/07/2010 23:43</p>
+
+    <div class="container">
+
+        <div class="card">
+            <h3>ผู้สมัครทั้งหมด</h3>
+            <div class="number blue">7</div>
+            <span>รายชื่อ</span>
+            <div class="line blue"></div>
+        </div>
+
+        <div class="card">
+            <h3>3 กิโลเมตร</h3>
+            <div class="number green">0</div>
+            <span>คน</span>
+            <div class="line green"></div>
+        </div>
+
+        <div class="card">
+            <h3>5 กิโลเมตร</h3>
+            <div class="number orange">4</div>
+            <span>คน</span>
+            <div class="line orange"></div>
+        </div>
+
+        <div class="card">
+            <h3>10 กิโลเมตร</h3>
+            <div class="number red">3</div>
+            <span>คน</span>
+            <div class="line red"></div>
+        </div>
+
+    </div>
+
+</body>
+</html>
